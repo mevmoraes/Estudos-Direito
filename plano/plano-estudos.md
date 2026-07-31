@@ -1,16 +1,32 @@
-# Plano de Estudos TRT — v1 (base longa até edital 2027)
+# Plano de Estudos TRT — v2
 
-> Versão 1, para calibrar com a Duda. Premissas a confirmar: **cargo-alvo** e
-> **horas disponíveis por semana**. O plano abaixo assume **Analista Judiciário –
-> Área Judiciária** (cargo de maior remuneração e mais aderente ao estudo de
-> Direito) e **~15h/semana**. Ajustável.
+> Definições confirmadas: **cargo-alvo = Analista Judiciária E Técnico
+> Administrativa em paralelo**; **10–20h/semana** (ciclo calibrado em ~15h);
+> **escopo ampliado**: além de ES/MG/DF (2027), monitorar TRTs com edital em
+> 2026 para treinar em prova real e, se surgir boa oportunidade, antecipar a
+> aprovação. Mapa de 2026 em `../levantamento/04-editais-2026.md`.
 
 ## Lógica geral
 
-Como o edital de ES/MG/DF só deve sair em 2027, temos uma **pista longa**. Em vez
-de "reta final" apressada, o foco é **construir base profunda no núcleo comum**
-que cai em qualquer TRT, e só treinar o *formato da banca* quando o alvo estiver
-definido.
+Dois horizontes ao mesmo tempo:
+- **Curto prazo (2026):** um edital de outro TRT como *prova real de treino* — e
+  chance de aprovação antecipada. Mesmo núcleo comum, sem custo extra de estudo.
+- **Alvo (2027):** ES/MG/DF, quando seus editais saírem (validade até 2027).
+
+Como o núcleo é ~85% comum a todos os TRTs e aos dois cargos, o foco é
+**construir base profunda no núcleo comum** agora e só ajustar o *formato da
+banca* e o conteúdo específico quando cada edital estiver definido.
+
+### Dois cargos em paralelo — o que compartilham e onde divergem
+- **Compartilham (~80%):** Português, Direito Constitucional, Administrativo,
+  Direito do Trabalho, Processo do Trabalho, Informática, Raciocínio Lógico,
+  Ética. Estudar uma vez serve para os dois.
+- **Extra do Analista:** aprofundamento em Processo do Trabalho, Processo Civil,
+  Direito Civil e a **discursiva** (peça/dissertação).
+- **Extra do Técnico:** Noções de Administração Pública, Arquivologia e
+  legislação institucional; menos profundidade em Direito material.
+- **Estratégia:** estudar o núcleo mirando a profundidade do Analista (o teto);
+  o Técnico vira "subconjunto" já coberto. Decidir o alvo final quando sair edital.
 
 Prioridade = (peso na prova) × (recorrência entre as 3 bancas). Direito do
 Trabalho e Processo do Trabalho são o coração do TRT; Português é o maior peso
@@ -71,7 +87,12 @@ edital.
 - Nº de flashcards em revisão / dominados.
 - Simulados completos feitos e nota.
 
-## Decisões pendentes (para v2)
-1. **Cargo-alvo**: Analista Judiciária (assumido) vs Técnico Administrativa vs outro?
-2. **Horas/semana** reais disponíveis.
-3. Focar só em ES/MG/DF (2027) ou incluir TRTs com edital em 2026 para antecipar?
+## Decisões confirmadas (v2)
+1. **Cargo-alvo**: Analista Judiciária + Técnico Administrativa em paralelo (estudar mirando o teto do Analista). ✅
+2. **Horas/semana**: 10–20h (ciclo em ~15h). ✅
+3. **Escopo**: ES/MG/DF (2027) + monitorar TRTs de 2026 para treino/antecipação. ✅
+
+## Próximos passos
+- Mapear editais de TRT abertos/previstos em 2026 (agente rodando → `../levantamento/04-editais-2026.md`).
+- Extrair conteúdo programático oficial via Qconcursos (não bloqueia) para pesos exatos por disciplina.
+- Escolher a disciplina de partida e gerar o 1º simulado diagnóstico (agente Sonnet).
