@@ -1,0 +1,326 @@
+<style>
+  :root {
+    --paper: #F7F6F2;
+    --surface: #FFFFFF;
+    --surface-2: #F0EEE7;
+    --ink: #1B2536;
+    --ink-soft: #46536B;
+    --ink-faint: #7A879E;
+    --line: #E2DFD5;
+    --line-strong: #CFCABA;
+    --navy: #24406A;
+    --brass: #9A7223;
+    --brass-soft: #B89142;
+    --crit: #B23A48;
+    --warn: #B87118;
+    --good: #2F7A57;
+    --crit-bg: #F5E5E6;
+    --warn-bg: #F6ECDB;
+    --good-bg: #E3F0E9;
+    --shadow: 0 1px 2px rgba(27,37,54,.06), 0 6px 20px rgba(27,37,54,.05);
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #14171F;
+      --surface: #1B2029;
+      --surface-2: #232935;
+      --ink: #E9E7DF;
+      --ink-soft: #B3BAC8;
+      --ink-faint: #7E8AA0;
+      --line: #2B323F;
+      --line-strong: #3A4250;
+      --navy: #7FA5D8;
+      --brass: #D2AA5A;
+      --brass-soft: #C79E4E;
+      --crit: #E58592;
+      --warn: #E0A24E;
+      --good: #74C39C;
+      --crit-bg: #3A2429;
+      --warn-bg: #382C1B;
+      --good-bg: #1E2E28;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.28);
+    }
+  }
+  :root[data-theme="light"] {
+    --paper: #F7F6F2; --surface: #FFFFFF; --surface-2: #F0EEE7; --ink: #1B2536;
+    --ink-soft: #46536B; --ink-faint: #7A879E; --line: #E2DFD5; --line-strong: #CFCABA;
+    --navy: #24406A; --brass: #9A7223; --brass-soft: #B89142; --crit: #B23A48;
+    --warn: #B87118; --good: #2F7A57; --crit-bg: #F5E5E6; --warn-bg: #F6ECDB; --good-bg: #E3F0E9;
+    --shadow: 0 1px 2px rgba(27,37,54,.06), 0 6px 20px rgba(27,37,54,.05);
+  }
+  :root[data-theme="dark"] {
+    --paper: #14171F; --surface: #1B2029; --surface-2: #232935; --ink: #E9E7DF;
+    --ink-soft: #B3BAC8; --ink-faint: #7E8AA0; --line: #2B323F; --line-strong: #3A4250;
+    --navy: #7FA5D8; --brass: #D2AA5A; --brass-soft: #C79E4E; --crit: #E58592;
+    --warn: #E0A24E; --good: #74C39C; --crit-bg: #3A2429; --warn-bg: #382C1B;
+    --good-bg: #1E2E28; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.28);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: var(--sans); line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px 96px; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 600; text-wrap: balance; line-height: 1.2; }
+  a { color: var(--navy); }
+
+  /* Header */
+  header.top {
+    border-bottom: 1px solid var(--line);
+    background: linear-gradient(180deg, var(--surface-2), var(--paper));
+  }
+  .top-inner { max-width: 1080px; margin: 0 auto; padding: 40px 24px 34px; }
+  .eyebrow {
+    font-size: 12px; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--brass); font-weight: 700; margin: 0 0 10px;
+  }
+  h1 { font-size: clamp(30px, 5vw, 46px); margin: 0 0 8px; letter-spacing: -.01em; }
+  .subtitle { color: var(--ink-soft); font-size: 17px; max-width: 60ch; margin: 0; }
+  .updated { margin-top: 18px; font-size: 13px; color: var(--ink-faint); display: flex; gap: 8px; align-items: center; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--good); display: inline-block; }
+
+  /* Sections */
+  section { margin-top: 52px; }
+  .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 20px; }
+  .sec-num { font-family: var(--serif); font-size: 15px; color: var(--brass); font-weight: 600; }
+  h2 { font-size: 24px; margin: 0; }
+  .sec-sub { color: var(--ink-soft); margin: -8px 0 22px; max-width: 68ch; }
+
+  /* Alert callout */
+  .callout {
+    border: 1px solid var(--line-strong); border-left: 3px solid var(--brass);
+    background: var(--surface); border-radius: 10px; padding: 20px 22px; box-shadow: var(--shadow);
+  }
+  .callout h3 { margin: 0 0 8px; font-size: 18px; }
+  .callout p { margin: 0; color: var(--ink-soft); }
+  .callout strong { color: var(--ink); }
+
+  /* Cards grid */
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 20px; box-shadow: var(--shadow);
+  }
+  .card .region { font-family: var(--serif); font-size: 20px; margin: 0 0 2px; }
+  .card .state { font-size: 13px; color: var(--ink-faint); letter-spacing: .04em; text-transform: uppercase; }
+  .kv { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 14px; }
+  .kv:first-of-type { margin-top: 16px; }
+  .kv .k { color: var(--ink-faint); }
+  .kv .v { text-align: right; font-weight: 600; }
+  .banca-pill {
+    display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 9px;
+    border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line-strong);
+    color: var(--navy);
+  }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--surface); }
+  th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th { background: var(--surface-2); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); font-weight: 700; }
+  tbody tr:last-child td { border-bottom: none; }
+  td.num { font-variant-numeric: tabular-nums; }
+
+  /* Priority chips */
+  .chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+  .chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .p-crit { color: var(--crit); background: var(--crit-bg); }
+  .p-high { color: var(--warn); background: var(--warn-bg); }
+  .p-med  { color: var(--navy); background: var(--surface-2); }
+  .p-low  { color: var(--good); background: var(--good-bg); }
+
+  /* Banca style cards */
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .banca { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; box-shadow: var(--shadow); }
+  .banca .bname { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+  .banca .bname h3 { margin: 0; font-size: 18px; }
+  .banca .fmt { font-size: 12px; color: var(--brass); font-weight: 700; }
+  .banca p { margin: 8px 0 0; font-size: 14px; color: var(--ink-soft); }
+  .banca .tag { font-size: 12px; color: var(--ink-faint); }
+
+  /* Phases timeline */
+  .phases { display: flex; flex-direction: column; gap: 0; position: relative; }
+  .phase { display: grid; grid-template-columns: 120px 1fr; gap: 20px; padding: 18px 0; border-top: 1px solid var(--line); }
+  .phase:first-child { border-top: none; }
+  .phase .when { font-family: var(--serif); color: var(--brass); font-weight: 600; font-size: 15px; }
+  .phase .when small { display: block; color: var(--ink-faint); font-family: var(--sans); font-weight: 400; font-size: 12.5px; margin-top: 2px; }
+  .phase h3 { margin: 0 0 6px; font-size: 17px; }
+  .phase p { margin: 0; color: var(--ink-soft); font-size: 14px; }
+
+  /* Fleet */
+  .fleet-model { font-weight: 700; }
+  .m-opus { color: var(--crit); }
+  .m-sonnet { color: var(--warn); }
+  .m-haiku { color: var(--good); }
+
+  /* Footer note */
+  .note { margin-top: 40px; font-size: 13px; color: var(--ink-faint); border-top: 1px solid var(--line); padding-top: 18px; }
+  .note code { background: var(--surface-2); padding: 1px 6px; border-radius: 5px; font-size: 12px; }
+
+  @media (max-width: 720px) {
+    .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    .phase { grid-template-columns: 1fr; gap: 6px; }
+  }
+</style>
+
+<header class="top">
+  <div class="top-inner">
+    <p class="eyebrow">⚖️ Painel de Estudos · Concursos TRT</p>
+    <h1>Preparação TRT — ES · MG · DF</h1>
+    <p class="subtitle">Levantamento de bancas, editais e provas anteriores das três regionais preferidas, consolidado num plano de estudos com apoio de agentes de IA.</p>
+    <div class="updated"><span class="dot"></span> Atualizado em 31/07/2026 · levantamento por agentes paralelos</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section>
+    <div class="callout">
+      <h3>Achado-chave: nenhum dos 3 alvos tem concurso iminente</h3>
+      <p>ES, MG e DF estão com concurso <strong>válido até 2027</strong> — o próximo edital deve sair só a partir de lá. Isso é a favor: há uma <strong>pista longa</strong> para construir base sólida no núcleo comum que cai em qualquer TRT, e intensificar o formato da banca quando o edital sair.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><h2>As três regionais</h2></div>
+    <div class="grid-3">
+      <div class="card">
+        <p class="region">TRT-17</p>
+        <p class="state">Espírito Santo</p>
+        <div class="kv"><span class="k">Banca</span><span class="v"><span class="banca-pill">FCC</span></span></div>
+        <div class="kv"><span class="k">Último concurso</span><span class="v">2022</span></div>
+        <div class="kv"><span class="k">Validade</span><span class="v">até abr/2027</span></div>
+        <div class="kv"><span class="k">Prova</span><span class="v">70 q. · ME 5 alt.</span></div>
+        <div class="kv"><span class="k">Discursiva</span><span class="v">Só Analista</span></div>
+      </div>
+      <div class="card">
+        <p class="region">TRT-3</p>
+        <p class="state">Minas Gerais</p>
+        <div class="kv"><span class="k">Banca</span><span class="v"><span class="banca-pill">FUMARC</span></span></div>
+        <div class="kv"><span class="k">Último concurso</span><span class="v">2022</span></div>
+        <div class="kv"><span class="k">Validade</span><span class="v">até fev/2027</span></div>
+        <div class="kv"><span class="k">Prova</span><span class="v">60 q. · ME 5 alt.</span></div>
+        <div class="kv"><span class="k">Discursiva</span><span class="v">Todos</span></div>
+      </div>
+      <div class="card">
+        <p class="region">TRT-10</p>
+        <p class="state">Distrito Federal / TO</p>
+        <div class="kv"><span class="k">Banca</span><span class="v"><span class="banca-pill">Cebraspe</span></span></div>
+        <div class="kv"><span class="k">Último concurso</span><span class="v">2024/25</span></div>
+        <div class="kv"><span class="k">Validade</span><span class="v">vigente</span></div>
+        <div class="kv"><span class="k">Prova</span><span class="v">120 q. · Certo/Errado</span></div>
+        <div class="kv"><span class="k">Discursiva</span><span class="v">Todos</span></div>
+      </div>
+    </div>
+    <p class="sec-sub" style="margin-top:20px">Remuneração (2026, tabela nacional +8%): <strong>Analista ~R$ 16.040</strong> · <strong>Técnico ~R$ 9.776</strong>. O conteúdo é ~85% o mesmo entre as três, mas <strong>o estilo de prova muda muito</strong> — três bancas diferentes.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">02</span><h2>Como cada banca cobra</h2></div>
+    <p class="sec-sub">Domine o conteúdo com o núcleo comum; treine o <em>formato</em> da banca só quando o alvo estiver definido.</p>
+    <div class="grid-2">
+      <div class="banca">
+        <div class="bname"><h3>FCC <span class="tag">— ES</span></h3><span class="fmt">ME · 5 alternativas</span></div>
+        <p>Letra de lei, súmulas e OJs do TST quase literais. Desde 2022 mistura mais jurisprudência. Pegadinha típica: troca de um termo legal ("deverá" × "poderá", prazos). Estudo: lei seca + súmulas.</p>
+      </div>
+      <div class="banca">
+        <div class="bname"><h3>Cebraspe <span class="tag">— DF</span></h3><span class="fmt">Certo / Errado · pode anular</span></div>
+        <p>Assertivas multidisciplinares com pegadinha textual ("sempre", "salvo", negativas veladas). Jurisprudência pesada. Estratégia: muita questão anterior e "leitura desconfiada"; branco compensa na dúvida real.</p>
+      </div>
+      <div class="banca">
+        <div class="bname"><h3>FUMARC <span class="tag">— MG</span></h3><span class="fmt">ME · 5 alternativas</span></div>
+        <p>Banca regional, menos previsível e com menos provas para calibrar. Pode migrar para FCC/FGV no próximo edital. Monitorar — é o principal ponto de incerteza dos três alvos.</p>
+      </div>
+      <div class="banca">
+        <div class="bname"><h3>FGV <span class="tag">— possível</span></h3><span class="fmt">ME · 5 alternativas</span></div>
+        <p>Coringa nacional que domina tribunais. Casos concretos, enunciados longos, raciocínio jurídico aplicado. Estudo: treino de questões de caso, não só lei seca; leitura ágil.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">03</span><h2>Prioridade das disciplinas</h2></div>
+    <p class="sec-sub">Prioridade = peso na prova × recorrência entre as bancas. Direito do Trabalho e Processo do Trabalho são o coração do TRT; Português é o maior peso isolado nos básicos.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Disciplina</th><th>Prioridade</th><th>Por quê</th></tr></thead>
+        <tbody>
+          <tr><td>Língua Portuguesa</td><td><span class="chip p-crit">Máxima</span></td><td>Maior peso básico em todas as bancas</td></tr>
+          <tr><td>Direito do Trabalho</td><td><span class="chip p-crit">Máxima</span></td><td>Núcleo do TRT, peso alto nos específicos</td></tr>
+          <tr><td>Direito Processual do Trabalho</td><td><span class="chip p-crit">Máxima</span></td><td>Núcleo do TRT</td></tr>
+          <tr><td>Direito Constitucional</td><td><span class="chip p-high">Alta</span></td><td>Recorrente, base para as demais</td></tr>
+          <tr><td>Direito Administrativo</td><td><span class="chip p-high">Alta</span></td><td>Recorrente em todos os cargos</td></tr>
+          <tr><td>Redação / Discursiva</td><td><span class="chip p-high">Alta</span></td><td>Elimina; exige treino contínuo</td></tr>
+          <tr><td>Direito Processual Civil</td><td><span class="chip p-med">Média</span></td><td>Subsidiário ao processual do trabalho</td></tr>
+          <tr><td>Direito Civil</td><td><span class="chip p-med">Média</span></td><td>Base das relações de trabalho</td></tr>
+          <tr><td>Ética · Direitos Humanos · Governança</td><td><span class="chip p-low">Apoio</span></td><td>Varia por regional; ótimo custo-benefício</td></tr>
+          <tr><td>Informática · Raciocínio Lógico</td><td><span class="chip p-low">Apoio</span></td><td>Básicos, pontos "fáceis"</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">04</span><h2>Plano de estudos por fases</h2></div>
+    <p class="sec-sub">Assume Analista Judiciária e ~15h/semana (a calibrar). Como o edital só sai em 2027, o foco é base profunda no núcleo comum antes de treinar o formato da banca.</p>
+    <div class="phases">
+      <div class="phase">
+        <div class="when">Fase 0<small>semanas 1–2</small></div>
+        <div><h3>Diagnóstico e base</h3><p>Definir cargo-alvo e horas reais. Montar a frota de agentes. Simulado diagnóstico de Português e Constitucional para achar lacunas.</p></div>
+      </div>
+      <div class="phase">
+        <div class="when">Fase 1<small>semanas 3–16</small></div>
+        <div><h3>Núcleo comum</h3><p>Rodízio de Português, Constitucional, Administrativo e início de Direito do Trabalho. Ciclo teoria → questões → revisão espaçada.</p></div>
+      </div>
+      <div class="phase">
+        <div class="when">Fase 2<small>semanas 17–28</small></div>
+        <div><h3>Aprofundamento trabalhista</h3><p>Direito do Trabalho e Processo do Trabalho a fundo — CLT, súmulas/OJs do TST, jurisprudência da reforma — mais Processo Civil subsidiário.</p></div>
+      </div>
+      <div class="phase">
+        <div class="when">Fase 3<small>semana 29+ / contínuo</small></div>
+        <div><h3>Consolidação e simulados</h3><p>Simulados semanais completos, revisão espaçada de tudo, treino de discursiva. <strong>Quando o edital sair:</strong> trocar para o formato exato da banca e o conteúdo específico.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">05</span><h2>Frota de agentes de IA</h2></div>
+    <p class="sec-sub">O modelo certo para cada tarefa — Opus só decide e sintetiza; o trabalho volumoso vai para modelos mais baratos. É a economia de token que faltou nas sessões anteriores.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Agente</th><th>Modelo</th><th>Função</th></tr></thead>
+        <tbody>
+          <tr><td>Coordenador</td><td class="fleet-model m-opus">Opus</td><td>Plano, síntese, decisões estratégicas</td></tr>
+          <tr><td>Pesquisador de editais &amp; provas</td><td class="fleet-model m-sonnet">Sonnet</td><td>Buscas web, análise de editais — paralelizável</td></tr>
+          <tr><td>Gerador de simulados</td><td class="fleet-model m-sonnet">Sonnet</td><td>Questões no estilo da banca, gabarito comentado</td></tr>
+          <tr><td>Corretor &amp; explicador</td><td class="fleet-model m-haiku">Haiku</td><td>Corrige objetivas e explica erros — alto volume</td></tr>
+          <tr><td>Flashcards &amp; revisão espaçada</td><td class="fleet-model m-haiku">Haiku</td><td>Vira erros em revisão 1-7-15-30 dias</td></tr>
+          <tr><td>Corretor de discursiva</td><td class="fleet-model m-opus">Opus / <span class="m-sonnet">Sonnet</span></td><td>Feedback estruturado de redação/peça</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sec-sub" style="margin-top:16px">Regra de bolso: <strong>criar/pesquisar → Sonnet</strong> · <strong>corrigir/revisar em volume → Haiku</strong> · <strong>decidir/planejar → Opus</strong>.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">06</span><h2>Decisões pendentes</h2></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Decisão</th><th>Situação</th></tr></thead>
+        <tbody>
+          <tr><td>Cargo-alvo (Analista Judiciária × Técnico Administrativa)</td><td><span class="chip p-high">A definir</span></td></tr>
+          <tr><td>Horas de estudo por semana</td><td><span class="chip p-high">A definir</span></td></tr>
+          <tr><td>Incluir TRTs com edital em 2026 para antecipar?</td><td><span class="chip p-med">A avaliar</span></td></tr>
+          <tr><td>Extrair conteúdo programático oficial (via Qconcursos)</td><td><span class="chip p-med">Próxima rodada</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <p class="note">Levantamento por triangulação de fontes secundárias (cursinhos, Qconcursos, notícias); os PDFs oficiais dos editais bloquearam acesso automatizado. Confirmar tópicos e pesos no PDF oficial antes de material definitivo. Repositório: <code>mevmoraes/Estudos-Direito</code> · branch <code>claude/trt-study-plan-15puxq</code>.</p>
+
+</div>
