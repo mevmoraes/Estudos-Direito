@@ -1,46 +1,20 @@
 <style>
   :root {
-    --paper: #F7F6F2;
-    --surface: #FFFFFF;
-    --surface-2: #F0EEE7;
-    --ink: #1B2536;
-    --ink-soft: #46536B;
-    --ink-faint: #7A879E;
-    --line: #E2DFD5;
-    --line-strong: #CFCABA;
-    --navy: #24406A;
-    --brass: #9A7223;
-    --brass-soft: #B89142;
-    --crit: #B23A48;
-    --warn: #B87118;
-    --good: #2F7A57;
-    --crit-bg: #F5E5E6;
-    --warn-bg: #F6ECDB;
-    --good-bg: #E3F0E9;
+    --paper: #F7F6F2; --surface: #FFFFFF; --surface-2: #F0EEE7; --ink: #1B2536;
+    --ink-soft: #46536B; --ink-faint: #7A879E; --line: #E2DFD5; --line-strong: #CFCABA;
+    --navy: #24406A; --brass: #9A7223; --brass-soft: #B89142; --crit: #B23A48;
+    --warn: #B87118; --good: #2F7A57; --crit-bg: #F5E5E6; --warn-bg: #F6ECDB; --good-bg: #E3F0E9;
     --shadow: 0 1px 2px rgba(27,37,54,.06), 0 6px 20px rgba(27,37,54,.05);
     --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
     --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --paper: #14171F;
-      --surface: #1B2029;
-      --surface-2: #232935;
-      --ink: #E9E7DF;
-      --ink-soft: #B3BAC8;
-      --ink-faint: #7E8AA0;
-      --line: #2B323F;
-      --line-strong: #3A4250;
-      --navy: #7FA5D8;
-      --brass: #D2AA5A;
-      --brass-soft: #C79E4E;
-      --crit: #E58592;
-      --warn: #E0A24E;
-      --good: #74C39C;
-      --crit-bg: #3A2429;
-      --warn-bg: #382C1B;
-      --good-bg: #1E2E28;
-      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.28);
+      --paper: #14171F; --surface: #1B2029; --surface-2: #232935; --ink: #E9E7DF;
+      --ink-soft: #B3BAC8; --ink-faint: #7E8AA0; --line: #2B323F; --line-strong: #3A4250;
+      --navy: #7FA5D8; --brass: #D2AA5A; --brass-soft: #C79E4E; --crit: #E58592;
+      --warn: #E0A24E; --good: #74C39C; --crit-bg: #3A2429; --warn-bg: #382C1B;
+      --good-bg: #1E2E28; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.28);
     }
   }
   :root[data-theme="light"] {
@@ -59,73 +33,52 @@
   }
 
   * { box-sizing: border-box; }
-  body {
-    margin: 0; background: var(--paper); color: var(--ink);
-    font-family: var(--sans); line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.6; -webkit-font-smoothing: antialiased; }
   .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px 96px; }
   h1, h2, h3 { font-family: var(--serif); font-weight: 600; text-wrap: balance; line-height: 1.2; }
   a { color: var(--navy); }
 
-  /* Header */
-  header.top {
-    border-bottom: 1px solid var(--line);
-    background: linear-gradient(180deg, var(--surface-2), var(--paper));
-  }
+  header.top { border-bottom: 1px solid var(--line); background: linear-gradient(180deg, var(--surface-2), var(--paper)); }
   .top-inner { max-width: 1080px; margin: 0 auto; padding: 40px 24px 34px; }
-  .eyebrow {
-    font-size: 12px; letter-spacing: .16em; text-transform: uppercase;
-    color: var(--brass); font-weight: 700; margin: 0 0 10px;
-  }
+  .eyebrow { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--brass); font-weight: 700; margin: 0 0 10px; }
   h1 { font-size: clamp(30px, 5vw, 46px); margin: 0 0 8px; letter-spacing: -.01em; }
   .subtitle { color: var(--ink-soft); font-size: 17px; max-width: 60ch; margin: 0; }
   .updated { margin-top: 18px; font-size: 13px; color: var(--ink-faint); display: flex; gap: 8px; align-items: center; }
   .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--good); display: inline-block; }
 
-  /* Sections */
-  section { margin-top: 52px; }
+  section { margin-top: 52px; scroll-margin-top: 20px; }
   .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 20px; }
   .sec-num { font-family: var(--serif); font-size: 15px; color: var(--brass); font-weight: 600; }
   h2 { font-size: 24px; margin: 0; }
   .sec-sub { color: var(--ink-soft); margin: -8px 0 22px; max-width: 68ch; }
 
-  /* Alert callout */
-  .callout {
-    border: 1px solid var(--line-strong); border-left: 3px solid var(--brass);
-    background: var(--surface); border-radius: 10px; padding: 20px 22px; box-shadow: var(--shadow);
-  }
+  .callout { border: 1px solid var(--line-strong); border-left: 3px solid var(--brass); background: var(--surface); border-radius: 10px; padding: 20px 22px; box-shadow: var(--shadow); }
   .callout h3 { margin: 0 0 8px; font-size: 18px; }
   .callout p { margin: 0; color: var(--ink-soft); }
   .callout strong { color: var(--ink); }
 
-  /* Cards grid */
+  /* Nav */
+  .nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .nav a { font-size: 13.5px; text-decoration: none; color: var(--ink-soft); background: var(--surface); border: 1px solid var(--line); padding: 6px 13px; border-radius: 999px; transition: .15s; }
+  .nav a:hover { border-color: var(--brass); color: var(--ink); }
+
   .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .card {
-    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
-    padding: 20px; box-shadow: var(--shadow);
-  }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; box-shadow: var(--shadow); }
   .card .region { font-family: var(--serif); font-size: 20px; margin: 0 0 2px; }
   .card .state { font-size: 13px; color: var(--ink-faint); letter-spacing: .04em; text-transform: uppercase; }
   .kv { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 14px; }
   .kv:first-of-type { margin-top: 16px; }
   .kv .k { color: var(--ink-faint); }
   .kv .v { text-align: right; font-weight: 600; }
-  .banca-pill {
-    display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 9px;
-    border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line-strong);
-    color: var(--navy);
-  }
+  .banca-pill { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line-strong); color: var(--navy); }
 
-  /* Tables */
   .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
   table { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--surface); }
   th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
   thead th { background: var(--surface-2); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); font-weight: 700; }
   tbody tr:last-child td { border-bottom: none; }
-  td.num { font-variant-numeric: tabular-nums; }
 
-  /* Priority chips */
   .chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
   .chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
   .p-crit { color: var(--crit); background: var(--crit-bg); }
@@ -133,8 +86,6 @@
   .p-med  { color: var(--navy); background: var(--surface-2); }
   .p-low  { color: var(--good); background: var(--good-bg); }
 
-  /* Banca style cards */
-  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
   .banca { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; box-shadow: var(--shadow); }
   .banca .bname { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
   .banca .bname h3 { margin: 0; font-size: 18px; }
@@ -142,37 +93,70 @@
   .banca p { margin: 8px 0 0; font-size: 14px; color: var(--ink-soft); }
   .banca .tag { font-size: 12px; color: var(--ink-faint); }
 
-  /* Phases timeline */
-  .phases { display: flex; flex-direction: column; gap: 0; position: relative; }
-  .phase { display: grid; grid-template-columns: 120px 1fr; gap: 20px; padding: 18px 0; border-top: 1px solid var(--line); }
-  .phase:first-child { border-top: none; }
-  .phase .when { font-family: var(--serif); color: var(--brass); font-weight: 600; font-size: 15px; }
-  .phase .when small { display: block; color: var(--ink-faint); font-family: var(--sans); font-weight: 400; font-size: 12.5px; margin-top: 2px; }
-  .phase h3 { margin: 0 0 6px; font-size: 17px; }
-  .phase p { margin: 0; color: var(--ink-soft); font-size: 14px; }
+  /* Cronograma */
+  .week-cycle { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .week { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow); }
+  .week .wlabel { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--brass); font-weight: 700; }
+  .week h3 { margin: 6px 0 8px; font-size: 16px; }
+  .week ul { margin: 0; padding-left: 18px; color: var(--ink-soft); font-size: 13.5px; }
+  .week li { margin: 3px 0; }
 
-  /* Fleet */
-  .fleet-model { font-weight: 700; }
-  .m-opus { color: var(--crit); }
-  .m-sonnet { color: var(--warn); }
-  .m-haiku { color: var(--good); }
+  .daytable td.day { font-weight: 700; color: var(--navy); white-space: nowrap; }
 
-  /* Footer note */
+  /* Quiz */
+  .quiz-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .qfilter { font-size: 13.5px; font-weight: 600; cursor: pointer; color: var(--ink-soft); background: var(--surface); border: 1px solid var(--line); padding: 7px 15px; border-radius: 999px; transition: .15s; font-family: var(--sans); }
+  .qfilter:hover { border-color: var(--brass-soft); }
+  .qfilter.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+  .scoreboard { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 20px; box-shadow: var(--shadow); margin-bottom: 22px; }
+  .scoreboard .big { font-family: var(--serif); font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .scoreboard .lbl { font-size: 13px; color: var(--ink-faint); }
+  .scoreboard .bar { flex: 1; min-width: 120px; height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+  .scoreboard .bar > span { display: block; height: 100%; width: 0; background: var(--good); transition: width .4s ease; }
+  .btn-reset { font-size: 13px; font-family: var(--sans); cursor: pointer; background: transparent; border: 1px solid var(--line-strong); color: var(--ink-soft); padding: 6px 12px; border-radius: 8px; }
+  .btn-reset:hover { border-color: var(--crit); color: var(--crit); }
+
+  .q { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; box-shadow: var(--shadow); margin-bottom: 14px; }
+  .q .q-meta { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; flex-wrap: wrap; }
+  .q .q-banca { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding: 2px 8px; border-radius: 6px; background: var(--surface-2); color: var(--navy); border: 1px solid var(--line-strong); }
+  .q .q-tema { font-size: 12px; color: var(--ink-faint); }
+  .q .q-num { font-size: 12px; color: var(--ink-faint); margin-left: auto; font-variant-numeric: tabular-nums; }
+  .q .q-text { font-size: 15px; margin: 0 0 14px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt { text-align: left; font-family: var(--sans); font-size: 14px; color: var(--ink); background: var(--paper); border: 1px solid var(--line-strong); border-radius: 9px; padding: 11px 14px; cursor: pointer; transition: .12s; line-height: 1.45; }
+  .opt:hover:not(:disabled) { border-color: var(--brass); }
+  .opt:disabled { cursor: default; }
+  .opt.correct { border-color: var(--good); background: var(--good-bg); color: var(--good); font-weight: 600; }
+  .opt.wrong { border-color: var(--crit); background: var(--crit-bg); color: var(--crit); }
+  .opt.dim { opacity: .55; }
+  .explain { margin-top: 14px; border-top: 1px dashed var(--line-strong); padding-top: 12px; font-size: 13.5px; color: var(--ink-soft); display: none; }
+  .explain.show { display: block; }
+  .explain .verdict { font-weight: 700; }
+  .explain .verdict.ok { color: var(--good); }
+  .explain .verdict.no { color: var(--crit); }
+
   .note { margin-top: 40px; font-size: 13px; color: var(--ink-faint); border-top: 1px solid var(--line); padding-top: 18px; }
   .note code { background: var(--surface-2); padding: 1px 6px; border-radius: 5px; font-size: 12px; }
 
-  @media (max-width: 720px) {
-    .grid-3, .grid-2 { grid-template-columns: 1fr; }
-    .phase { grid-template-columns: 1fr; gap: 6px; }
-  }
+  @media (max-width: 820px) { .week-cycle { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 720px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 
 <header class="top">
   <div class="top-inner">
     <p class="eyebrow">⚖️ Painel de Estudos · Concursos TRT</p>
     <h1>Preparação TRT — ES · MG · DF</h1>
-    <p class="subtitle">Levantamento de bancas, editais e provas anteriores das três regionais preferidas, consolidado num plano de estudos com apoio de agentes de IA.</p>
-    <div class="updated"><span class="dot"></span> Atualizado em 31/07/2026 · levantamento por agentes paralelos</div>
+    <p class="subtitle">Seu mapa de estudos para os Tribunais Regionais do Trabalho: como as bancas cobram, o que priorizar, um cronograma para seguir e questionários no estilo da prova.</p>
+    <div class="updated"><span class="dot"></span> Atualizado em 31/07/2026</div>
+    <nav class="nav">
+      <a href="#regionais">As regionais</a>
+      <a href="#bancas">Como a banca cobra</a>
+      <a href="#prioridade">Prioridade</a>
+      <a href="#cronograma">Cronograma</a>
+      <a href="#questionarios">Questionários</a>
+    </nav>
   </div>
 </header>
 
@@ -180,21 +164,16 @@
 
   <section>
     <div class="callout">
-      <h3>Achado-chave: nenhum dos 3 alvos tem concurso iminente</h3>
-      <p>ES, MG e DF estão com concurso <strong>válido até 2027</strong> — o próximo edital deve sair só a partir de lá. Isso é a favor: há uma <strong>pista longa</strong> para construir base sólida no núcleo comum que cai em qualquer TRT, e intensificar o formato da banca quando o edital sair.</p>
-    </div>
-    <div class="callout" style="margin-top:14px; border-left-color: var(--navy);">
-      <h3>Para treinar em prova real em 2026: fique de olho no TRT-8 (PA/AP)</h3>
-      <p>Nenhum TRT tem edital publicado ainda (jul/2026) — todos em fase pré-edital. O mais avançado é o <strong>TRT-8, com banca FCC já contratada</strong> (~92 vagas). A FCC é a mesma banca provável de MG e o estilo de ES, então serve de <strong>treino cruzado</strong>. Segunda opção: <strong>TRT-4 (RS)</strong>, se a banca vier a ser FCC/Cebraspe. Detalhes em <code>levantamento/04-editais-2026.md</code>.</p>
+      <h3>Onde estamos: sem concurso iminente nos 3 alvos</h3>
+      <p>ES, MG e DF estão com concurso <strong>válido até 2027</strong> — o próximo edital sai a partir de lá. Isso é a favor: dá tempo de construir <strong>base sólida no núcleo comum</strong> que cai em qualquer TRT. Para treinar em prova real antes, o mais provável é o <strong>TRT-8 (PA/AP), banca FCC já contratada</strong>.</p>
     </div>
   </section>
 
-  <section>
+  <section id="regionais">
     <div class="sec-head"><span class="sec-num">01</span><h2>As três regionais</h2></div>
     <div class="grid-3">
       <div class="card">
-        <p class="region">TRT-17</p>
-        <p class="state">Espírito Santo</p>
+        <p class="region">TRT-17</p><p class="state">Espírito Santo</p>
         <div class="kv"><span class="k">Banca</span><span class="v"><span class="banca-pill">FCC</span></span></div>
         <div class="kv"><span class="k">Último concurso</span><span class="v">2022</span></div>
         <div class="kv"><span class="k">Validade</span><span class="v">até abr/2027</span></div>
@@ -202,8 +181,7 @@
         <div class="kv"><span class="k">Discursiva</span><span class="v">Só Analista</span></div>
       </div>
       <div class="card">
-        <p class="region">TRT-3</p>
-        <p class="state">Minas Gerais</p>
+        <p class="region">TRT-3</p><p class="state">Minas Gerais</p>
         <div class="kv"><span class="k">Banca</span><span class="v"><span class="banca-pill">FUMARC</span></span></div>
         <div class="kv"><span class="k">Último concurso</span><span class="v">2022</span></div>
         <div class="kv"><span class="k">Validade</span><span class="v">até fev/2027</span></div>
@@ -211,8 +189,7 @@
         <div class="kv"><span class="k">Discursiva</span><span class="v">Todos</span></div>
       </div>
       <div class="card">
-        <p class="region">TRT-10</p>
-        <p class="state">Distrito Federal / TO</p>
+        <p class="region">TRT-10</p><p class="state">Distrito Federal / TO</p>
         <div class="kv"><span class="k">Banca</span><span class="v"><span class="banca-pill">Cebraspe</span></span></div>
         <div class="kv"><span class="k">Último concurso</span><span class="v">2024/25</span></div>
         <div class="kv"><span class="k">Validade</span><span class="v">vigente</span></div>
@@ -220,35 +197,23 @@
         <div class="kv"><span class="k">Discursiva</span><span class="v">Todos</span></div>
       </div>
     </div>
-    <p class="sec-sub" style="margin-top:20px">Remuneração (2026, tabela nacional +8%): <strong>Analista ~R$ 16.040</strong> · <strong>Técnico ~R$ 9.776</strong>. O conteúdo é ~85% o mesmo entre as três, mas <strong>o estilo de prova muda muito</strong> — três bancas diferentes.</p>
+    <p class="sec-sub" style="margin-top:20px">Remuneração (2026): <strong>Analista ~R$ 16.040</strong> · <strong>Técnico ~R$ 9.776</strong>. Conteúdo ~85% igual entre as três — <strong>o que muda é o estilo de prova</strong>.</p>
   </section>
 
-  <section>
+  <section id="bancas">
     <div class="sec-head"><span class="sec-num">02</span><h2>Como cada banca cobra</h2></div>
-    <p class="sec-sub">Domine o conteúdo com o núcleo comum; treine o <em>formato</em> da banca só quando o alvo estiver definido.</p>
+    <p class="sec-sub">Domine o conteúdo primeiro; o formato da banca a gente treina nos questionários abaixo.</p>
     <div class="grid-2">
-      <div class="banca">
-        <div class="bname"><h3>FCC <span class="tag">— ES</span></h3><span class="fmt">ME · 5 alternativas</span></div>
-        <p>Letra de lei, súmulas e OJs do TST quase literais. Desde 2022 mistura mais jurisprudência. Pegadinha típica: troca de um termo legal ("deverá" × "poderá", prazos). Estudo: lei seca + súmulas.</p>
-      </div>
-      <div class="banca">
-        <div class="bname"><h3>Cebraspe <span class="tag">— DF</span></h3><span class="fmt">Certo / Errado · pode anular</span></div>
-        <p>Assertivas multidisciplinares com pegadinha textual ("sempre", "salvo", negativas veladas). Jurisprudência pesada. Estratégia: muita questão anterior e "leitura desconfiada"; branco compensa na dúvida real.</p>
-      </div>
-      <div class="banca">
-        <div class="bname"><h3>FUMARC <span class="tag">— MG</span></h3><span class="fmt">ME · 5 alternativas</span></div>
-        <p>Banca regional, menos previsível e com menos provas para calibrar. Pode migrar para FCC/FGV no próximo edital. Monitorar — é o principal ponto de incerteza dos três alvos.</p>
-      </div>
-      <div class="banca">
-        <div class="bname"><h3>FGV <span class="tag">— possível</span></h3><span class="fmt">ME · 5 alternativas</span></div>
-        <p>Coringa nacional que domina tribunais. Casos concretos, enunciados longos, raciocínio jurídico aplicado. Estudo: treino de questões de caso, não só lei seca; leitura ágil.</p>
-      </div>
+      <div class="banca"><div class="bname"><h3>FCC <span class="tag">— ES</span></h3><span class="fmt">Múltipla escolha · 5 alt.</span></div><p>Letra de lei, súmulas e OJs do TST quase literais. Pegadinha: troca de um termo legal ("deverá" × "poderá", prazos). Estude lei seca + súmulas.</p></div>
+      <div class="banca"><div class="bname"><h3>Cebraspe <span class="tag">— DF</span></h3><span class="fmt">Certo / Errado · pode anular</span></div><p>Assertivas com pegadinha textual ("sempre", "salvo", negativas). Jurisprudência pesada. Na dúvida real, deixar em branco compensa.</p></div>
+      <div class="banca"><div class="bname"><h3>FUMARC <span class="tag">— MG</span></h3><span class="fmt">Múltipla escolha · 5 alt.</span></div><p>Banca regional, menos previsível. Pode migrar para FCC/FGV no próximo edital. Ponto de incerteza dos três alvos.</p></div>
+      <div class="banca"><div class="bname"><h3>FGV <span class="tag">— possível</span></h3><span class="fmt">Múltipla escolha · 5 alt.</span></div><p>Casos concretos, enunciados longos, raciocínio aplicado. Treine questões de caso, não só lei seca.</p></div>
     </div>
   </section>
 
-  <section>
-    <div class="sec-head"><span class="sec-num">03</span><h2>Prioridade das disciplinas</h2></div>
-    <p class="sec-sub">Prioridade = peso na prova × recorrência entre as bancas. Direito do Trabalho e Processo do Trabalho são o coração do TRT; Português é o maior peso isolado nos básicos.</p>
+  <section id="prioridade">
+    <div class="sec-head"><span class="sec-num">03</span><h2>Por onde começar</h2></div>
+    <p class="sec-sub">Prioridade = peso na prova × recorrência entre as bancas. Direito do Trabalho e Processo do Trabalho são o coração do TRT; Português é o maior peso isolado.</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th>Disciplina</th><th>Prioridade</th><th>Por quê</th></tr></thead>
@@ -258,75 +223,219 @@
           <tr><td>Direito Processual do Trabalho</td><td><span class="chip p-crit">Máxima</span></td><td>Núcleo do TRT</td></tr>
           <tr><td>Direito Constitucional</td><td><span class="chip p-high">Alta</span></td><td>Recorrente, base para as demais</td></tr>
           <tr><td>Direito Administrativo</td><td><span class="chip p-high">Alta</span></td><td>Recorrente em todos os cargos</td></tr>
-          <tr><td>Redação / Discursiva</td><td><span class="chip p-high">Alta</span></td><td>Elimina; exige treino contínuo</td></tr>
-          <tr><td>Direito Processual Civil</td><td><span class="chip p-med">Média</span></td><td>Subsidiário ao processual do trabalho</td></tr>
-          <tr><td>Direito Civil</td><td><span class="chip p-med">Média</span></td><td>Base das relações de trabalho</td></tr>
-          <tr><td>Ética · Direitos Humanos · Governança</td><td><span class="chip p-low">Apoio</span></td><td>Varia por regional; ótimo custo-benefício</td></tr>
-          <tr><td>Informática · Raciocínio Lógico</td><td><span class="chip p-low">Apoio</span></td><td>Básicos, pontos "fáceis"</td></tr>
+          <tr><td>Redação / Discursiva</td><td><span class="chip p-high">Alta</span></td><td>Elimina; treino contínuo</td></tr>
+          <tr><td>Processo Civil · Direito Civil</td><td><span class="chip p-med">Média</span></td><td>Base e aplicação subsidiária</td></tr>
+          <tr><td>Ética · Informática · RLM</td><td><span class="chip p-low">Apoio</span></td><td>Pontos "fáceis", ótimo custo-benefício</td></tr>
         </tbody>
       </table>
     </div>
   </section>
 
-  <section>
-    <div class="sec-head"><span class="sec-num">04</span><h2>Plano de estudos por fases</h2></div>
-    <p class="sec-sub">Alvo: <strong>Analista + Técnico em paralelo</strong> · <strong>10–20h/semana</strong>. Dois horizontes — treinar em um edital de 2026 (prova real) e mirar ES/MG/DF em 2027. Base profunda no núcleo comum antes de treinar o formato da banca.</p>
-    <div class="phases">
-      <div class="phase">
-        <div class="when">Fase 0<small>semanas 1–2</small></div>
-        <div><h3>Diagnóstico e base</h3><p>Definir cargo-alvo e horas reais. Montar a frota de agentes. Simulado diagnóstico de Português e Constitucional para achar lacunas.</p></div>
-      </div>
-      <div class="phase">
-        <div class="when">Fase 1<small>semanas 3–16</small></div>
-        <div><h3>Núcleo comum</h3><p>Rodízio de Português, Constitucional, Administrativo e início de Direito do Trabalho. Ciclo teoria → questões → revisão espaçada.</p></div>
-      </div>
-      <div class="phase">
-        <div class="when">Fase 2<small>semanas 17–28</small></div>
-        <div><h3>Aprofundamento trabalhista</h3><p>Direito do Trabalho e Processo do Trabalho a fundo — CLT, súmulas/OJs do TST, jurisprudência da reforma — mais Processo Civil subsidiário.</p></div>
-      </div>
-      <div class="phase">
-        <div class="when">Fase 3<small>semana 29+ / contínuo</small></div>
-        <div><h3>Consolidação e simulados</h3><p>Simulados semanais completos, revisão espaçada de tudo, treino de discursiva. <strong>Quando o edital sair:</strong> trocar para o formato exato da banca e o conteúdo específico.</p></div>
-      </div>
-    </div>
-  </section>
+  <section id="cronograma">
+    <div class="sec-head"><span class="sec-num">04</span><h2>Cronograma de estudos</h2></div>
+    <p class="sec-sub">Ritmo de ~15h por semana, mirando Analista (o teto — quem estuda para Analista já cobre o Técnico). O ciclo abaixo se repete a cada 4 semanas, aprofundando a cada rodada.</p>
 
-  <section>
-    <div class="sec-head"><span class="sec-num">05</span><h2>Frota de agentes de IA</h2></div>
-    <p class="sec-sub">O modelo certo para cada tarefa — Opus só decide e sintetiza; o trabalho volumoso vai para modelos mais baratos. É a economia de token que faltou nas sessões anteriores.</p>
+    <div class="week-cycle">
+      <div class="week"><span class="wlabel">Semana 1</span><h3>Português + Constitucional</h3><ul><li>Gramática e interpretação</li><li>Direitos fundamentais (art. 5º)</li><li>Direitos sociais (art. 6º–11)</li></ul></div>
+      <div class="week"><span class="wlabel">Semana 2</span><h3>Português + Administrativo</h3><ul><li>Concordância, crase, regência</li><li>Princípios (LIMPE), atos</li><li>Servidores (Lei 8.112)</li></ul></div>
+      <div class="week"><span class="wlabel">Semana 3</span><h3>Trabalho + Processo do Trabalho</h3><ul><li>Relação de emprego, contrato</li><li>Jornada, férias, rescisão</li><li>Competência, recursos, prazos</li></ul></div>
+      <div class="week"><span class="wlabel">Semana 4</span><h3>Revisão + simulado</h3><ul><li>Simulado misto completo</li><li>Revisão dos erros das 3 semanas</li><li>1 tema de discursiva</li></ul></div>
+    </div>
+
+    <h3 style="font-size:18px; margin:30px 0 12px;">Semana típica (~15h)</h3>
     <div class="table-wrap">
-      <table>
-        <thead><tr><th>Agente</th><th>Modelo</th><th>Função</th></tr></thead>
+      <table class="daytable">
+        <thead><tr><th>Dia</th><th>Foco</th><th>Tempo</th></tr></thead>
         <tbody>
-          <tr><td>Coordenador</td><td class="fleet-model m-opus">Opus</td><td>Plano, síntese, decisões estratégicas</td></tr>
-          <tr><td>Pesquisador de editais &amp; provas</td><td class="fleet-model m-sonnet">Sonnet</td><td>Buscas web, análise de editais — paralelizável</td></tr>
-          <tr><td>Gerador de simulados</td><td class="fleet-model m-sonnet">Sonnet</td><td>Questões no estilo da banca, gabarito comentado</td></tr>
-          <tr><td>Corretor &amp; explicador</td><td class="fleet-model m-haiku">Haiku</td><td>Corrige objetivas e explica erros — alto volume</td></tr>
-          <tr><td>Flashcards &amp; revisão espaçada</td><td class="fleet-model m-haiku">Haiku</td><td>Vira erros em revisão 1-7-15-30 dias</td></tr>
-          <tr><td>Corretor de discursiva</td><td class="fleet-model m-opus">Opus / <span class="m-sonnet">Sonnet</span></td><td>Feedback estruturado de redação/peça</td></tr>
+          <tr><td class="day">Segunda</td><td>Teoria da disciplina A (leitura + resumo)</td><td>2h</td></tr>
+          <tr><td class="day">Terça</td><td>Questões da disciplina A + revisar erros (use os questionários)</td><td>2h</td></tr>
+          <tr><td class="day">Quarta</td><td>Teoria da disciplina B</td><td>2h</td></tr>
+          <tr><td class="day">Quinta</td><td>Questões da disciplina B + revisar erros</td><td>2h</td></tr>
+          <tr><td class="day">Sexta</td><td>Simulado misto (A + B)</td><td>1,5h</td></tr>
+          <tr><td class="day">Sábado</td><td>Revisão espaçada + flashcards dos erros (1 · 7 · 15 · 30 dias)</td><td>2h</td></tr>
+          <tr><td class="day">Domingo</td><td>Discursiva/redação ou descanso</td><td>1,5h</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="sec-sub" style="margin-top:16px">Regra de bolso: <strong>criar/pesquisar → Sonnet</strong> · <strong>corrigir/revisar em volume → Haiku</strong> · <strong>decidir/planejar → Opus</strong>.</p>
+    <p class="sec-sub" style="margin-top:16px">Meta por disciplina: subir o acerto para <strong>≥75%</strong> antes do edital. Cada erro vira flashcard e volta na revisão espaçada.</p>
   </section>
 
-  <section>
-    <div class="sec-head"><span class="sec-num">06</span><h2>Decisões e próximos passos</h2></div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Item</th><th>Situação</th></tr></thead>
-        <tbody>
-          <tr><td>Cargo-alvo</td><td><span class="chip p-low">Analista + Técnico em paralelo</span></td></tr>
-          <tr><td>Horas de estudo por semana</td><td><span class="chip p-low">10–20h</span></td></tr>
-          <tr><td>Escopo</td><td><span class="chip p-low">ES/MG/DF + treino em edital 2026</span></td></tr>
-          <tr><td>Mapear editais de TRT abertos/previstos em 2026</td><td><span class="chip p-low">Concluído</span></td></tr>
-          <tr><td>Extrair conteúdo programático oficial (via Qconcursos)</td><td><span class="chip p-med">Próxima rodada</span></td></tr>
-          <tr><td>Gerar 1º simulado diagnóstico</td><td><span class="chip p-med">A seguir</span></td></tr>
-        </tbody>
-      </table>
+  <section id="questionarios">
+    <div class="sec-head"><span class="sec-num">05</span><h2>Questionários por tema</h2></div>
+    <p class="sec-sub">Questões no estilo das bancas de TRT (FCC múltipla escolha · Cebraspe certo/errado). Clique na alternativa para responder — o gabarito e o comentário com o fundamento legal aparecem na hora. Filtre por tema para treinar o que quiser.</p>
+
+    <div class="scoreboard">
+      <div><div class="big" id="score-pct">0%</div><div class="lbl">de acerto</div></div>
+      <div><div class="big" id="score-frac" style="font-size:20px;">0 / 0</div><div class="lbl">respondidas</div></div>
+      <div class="bar"><span id="score-bar"></span></div>
+      <button class="btn-reset" id="btn-reset" type="button">Recomeçar</button>
     </div>
+
+    <div class="quiz-filters" id="quiz-filters"></div>
+    <div id="quiz-list"></div>
   </section>
 
-  <p class="note">Levantamento por triangulação de fontes secundárias (cursinhos, Qconcursos, notícias); os PDFs oficiais dos editais bloquearam acesso automatizado. Confirmar tópicos e pesos no PDF oficial antes de material definitivo. Repositório: <code>mevmoraes/Estudos-Direito</code> · branch <code>claude/trt-study-plan-15puxq</code>.</p>
+  <p class="note">Material de estudo gerado para prática; confirme sempre o gabarito com a lei/súmula citada no comentário — a legislação pode ser atualizada. Levantamento e questões produzidos com apoio de IA. Repositório: <code>mevmoraes/Estudos-Direito</code>.</p>
 
 </div>
+
+<script>
+  const QUESTIONS = [
+    {"id":"port-01","tema":"Língua Portuguesa","banca":"FCC","tipo":"multipla","enunciado":"Assinale a alternativa em que o uso (ou a ausência) do acento indicativo de crase está inteiramente de acordo com a norma-padrão.","alternativas":["A) Os documentos serão entregues à partir de amanhã.","B) Ele se dirigiu à mim para esclarecer a dúvida.","C) A sentença foi favorável à ré, que recorreu à instância superior.","D) O prazo se refere à períodos anteriores à publicação do edital.","E) A medida cautelar aplica-se à casos de urgência."],"gabarito":2,"comentario":"'favorável à ré' (o adjetivo rege 'a' + artigo feminino) e 'recorreu à instância' ('recorrer a' + substantivo feminino). Em A, 'a partir de' nunca tem crase. Em B, 'mim' jamais recebe crase. Em D e E, 'períodos' e 'casos' são masculinos plurais, incompatíveis com o artigo feminino 'a'."},
+    {"id":"port-02","tema":"Língua Portuguesa","banca":"FCC","tipo":"multipla","enunciado":"Assinale a alternativa em que a concordância verbal está de acordo com a norma-padrão.","alternativas":["A) Aluga-se salas comerciais para associações de bairro.","B) Vendem-se casa próxima ao fórum.","C) Precisam-se de novos servidores para o cartório.","D) Precisa-se de novos servidores para o cartório.","E) Aluga-se apartamentos no centro da cidade."],"gabarito":3,"comentario":"'Precisar de' é VTI; o 'se' é índice de indeterminação do sujeito e o verbo fica na 3ª pessoa do singular ('Precisa-se de...'). Em A e E, 'alugar' é VTD (voz passiva sintética): o verbo concorda com o sujeito paciente plural ('Alugam-se'). Em B, sujeito singular ('Vende-se casa'). Em C, VTI não vai para o plural."},
+    {"id":"port-03","tema":"Língua Portuguesa","banca":"FCC","tipo":"multipla","enunciado":"Assinale a alternativa em que a regência verbal e o emprego do acento indicativo de crase estão inteiramente corretos.","alternativas":["A) O réu visava a uma redução de pena, mas não obedeceu às determinações do juízo.","B) O advogado preferia recorrer do que aceitar o acordo.","C) O juiz obedeceu à sentença anterior, cujo teor todos assistimos.","D) Aspiramos um cargo público e obedecemos à lei sem restrição.","E) A testemunha assistiu o julgamento da sala reservada às partes."],"gabarito":0,"comentario":"'Visar a' é VTI ('visava a uma redução', sem crase, pois 'uma' é artigo indefinido); 'obedecer a' é VTI ('às determinações' craseado). Em B, 'preferir a' (não 'do que'). Em C, faltou a preposição 'a cujo teor' (assistir = presenciar é VTI). Em D, 'aspirar a um cargo'. Em E, 'assistir ao julgamento'."},
+    {"id":"port-04","tema":"Língua Portuguesa","banca":"FCC","tipo":"multipla","enunciado":"Assinale a alternativa em que a colocação pronominal está de acordo com a norma-padrão da língua escrita formal.","alternativas":["A) Já disse-lhe que o prazo é improrrogável.","B) Quando entregarem-lhe os autos, avise-me imediatamente.","C) Me diga a verdade sobre o processo.","D) Trata-se-á do recurso na próxima sessão.","E) Não se atreva a duvidar da sentença."],"gabarito":4,"comentario":"'Não' é vocábulo atrativo e exige próclise ('Não se atreva'). Em A, 'já' é atrativo ('Já lhe disse'). Em B, 'quando' exige próclise ('quando lhe entregarem'). Em C, a norma culta escrita não admite oblíquo átono iniciando oração ('Diga-me'). Em D, a mesóclise correta seria 'Tratar-se-á'."},
+    {"id":"port-05","tema":"Língua Portuguesa","banca":"FCC","tipo":"multipla","enunciado":"Assinale a alternativa em que a pontuação está de acordo com a norma-padrão.","alternativas":["A) Senhor Presidente peço a palavra para esclarecer um ponto.","B) A sentença, foi publicada, no Diário Oficial.","C) O réu, primário e sem antecedentes criminais, recebeu pena reduzida.","D) Excelência, o advogado, aguarda a sua decisão.","E) Os jurados que participaram do julgamento, foram dispensados às dezoito horas."],"gabarito":2,"comentario":"O aposto explicativo 'primário e sem antecedentes criminais' foi corretamente isolado por vírgulas. Em A, falta vírgula após o vocativo ('Senhor Presidente, peço...'). Em B, vírgulas separam indevidamente sujeito e verbo. Em D, vírgula indevida entre sujeito e verbo. Em E, oração adjetiva restritiva não admite vírgula antes do verbo principal."},
+    {"id":"port-06","tema":"Língua Portuguesa","banca":"Cebraspe","tipo":"certo_errado","enunciado":"Considerando o período 'As petições e o recurso apresentados pela defesa foram indeferidos pelo juízo.', julgue: o emprego de 'apresentados', no masculino plural, está correto, pois, havendo sujeito composto de gêneros diferentes ('as petições', feminino, e 'o recurso', masculino), a concordância do particípio posposto deve ser feita no masculino plural.","alternativas":["Certo","Errado"],"gabarito":0,"comentario":"CERTO. Pela regra geral de concordância nominal, adjetivo/particípio posposto a substantivos de gêneros diferentes concorda no masculino plural, independentemente da proximidade com o feminino. 'apresentados' está correto."},
+    {"id":"port-07","tema":"Língua Portuguesa","banca":"Cebraspe","tipo":"certo_errado","enunciado":"Considerando o período 'O recurso está sujeito à apreciação do tribunal e refere-se às provas apresentadas na fase de instrução.', julgue: os dois acentos de crase justificam-se pela regência de 'sujeito' e 'referir-se', que exigem a preposição 'a', combinada com o artigo feminino que antecede 'apreciação' e 'provas'.","alternativas":["Certo","Errado"],"gabarito":0,"comentario":"CERTO. 'Sujeito a' + artigo feminino singular = 'à apreciação'. 'Referir-se a' (VTI) + artigo feminino plural = 'às provas'. Ambas as crases justificadas por regência somada ao artigo."},
+    {"id":"port-08","tema":"Língua Portuguesa","banca":"Cebraspe","tipo":"certo_errado","enunciado":"Considerando o período 'Fazem cinco anos que o processo tramita nesta vara, e ainda não houveram decisões definitivas sobre o mérito.', julgue: o período apresenta emprego correto dos verbos 'fazer' e 'haver' no plural, pois indicam tempo transcorrido e existência de fatos, admitindo concordância com o elemento que os segue.","alternativas":["Certo","Errado"],"gabarito":1,"comentario":"ERRADO. 'Fazer' indicando tempo decorrido é impessoal e fica no singular ('Faz cinco anos'). 'Haver' com sentido de existir também é impessoal e invariável no singular ('não houve decisões'). O plural contraria a norma-padrão."},
+    {"id":"trab-01","tema":"Direito do Trabalho","banca":"FCC","tipo":"multipla","enunciado":"Considerando os requisitos caracterizadores da relação de emprego previstos no art. 3º da CLT, assinale a alternativa que apresenta, correta e completamente, tais requisitos.","alternativas":["A) Pessoalidade, eventualidade, onerosidade e subordinação.","B) Pessoalidade, não eventualidade, onerosidade e subordinação.","C) Pessoalidade, não eventualidade, gratuidade e subordinação.","D) Impessoalidade, não eventualidade, onerosidade e subordinação.","E) Pessoalidade, não eventualidade, onerosidade e autonomia."],"gabarito":1,"comentario":"Art. 3º da CLT: os elementos fático-jurídicos são pessoalidade (pessoa física, insubstituível), não eventualidade/habitualidade, onerosidade (mediante salário) e subordinação (dependência jurídica ao empregador)."},
+    {"id":"trab-02","tema":"Direito do Trabalho","banca":"FCC","tipo":"multipla","enunciado":"Um empregado foi dispensado sem justa causa após 5 (cinco) anos completos de serviço para o mesmo empregador. Considerando a Lei nº 12.506/2011, o prazo do aviso prévio a que ele tem direito é de:","alternativas":["A) 30 dias corridos, independentemente do tempo de serviço.","B) 33 dias.","C) 45 dias.","D) 60 dias.","E) 90 dias."],"gabarito":2,"comentario":"Lei nº 12.506/2011: aviso prévio de 30 dias + 3 dias por ano completo de serviço, até o máximo de 60 dias adicionais (total máximo de 90 dias). Para 5 anos: 30 + (3 × 5) = 45 dias."},
+    {"id":"trab-03","tema":"Direito do Trabalho","banca":"FCC","tipo":"multipla","enunciado":"Empregado que registrou 28 faltas injustificadas ao serviço durante o período aquisitivo de férias terá direito, nos termos do art. 130 da CLT, a:","alternativas":["A) 30 dias corridos de férias.","B) 24 dias corridos de férias.","C) 18 dias corridos de férias.","D) 12 dias corridos de férias.","E) Perda total do direito a férias naquele período."],"gabarito":3,"comentario":"Art. 130, IV, da CLT: de 24 a 32 faltas injustificadas → 12 dias de férias. (I - até 5: 30 dias; II - 6 a 14: 24; III - 15 a 23: 18; IV - 24 a 32: 12; acima de 32, perde o direito, art. 133, III)."},
+    {"id":"trab-04","tema":"Direito do Trabalho","banca":"FCC","tipo":"multipla","enunciado":"Na dispensa imotivada (sem justa causa) de empregado urbano, não estável, são devidas as seguintes verbas rescisórias, EXCETO:","alternativas":["A) Saldo de salário.","B) Aviso prévio (indenizado ou trabalhado), com integração para todos os fins.","C) 13º salário proporcional.","D) Férias vencidas (se houver) e proporcionais, acrescidas do terço constitucional.","E) Indenização adicional por estabilidade decenal, prevista no art. 492 da CLT."],"gabarito":4,"comentario":"A estabilidade decenal (art. 492 CLT) foi superada pela universalização do FGTS a partir da CF/88 (art. 7º, I, e Lei 8.036/90). As demais verbas são devidas na dispensa sem justa causa."},
+    {"id":"trab-05","tema":"Direito do Trabalho","banca":"FCC","tipo":"multipla","enunciado":"De acordo com a CLT e a jurisprudência sumulada do TST, a empregada gestante tem garantida a estabilidade provisória no emprego, desde a confirmação da gravidez até 5 meses após o parto, aplicável:","alternativas":["A) Somente aos contratos por prazo indeterminado, não se estendendo ao contrato de experiência.","B) Inclusive ao contrato de experiência e a outras modalidades de contrato por prazo determinado.","C) Somente se a gravidez for comunicada ao empregador antes da dispensa.","D) Somente às empregadas com mais de um ano de casa na empresa.","E) Apenas nos casos em que a dispensa se dá por justa causa."],"gabarito":1,"comentario":"Art. 391-A da CLT c/c Súmula 244, III, do TST: a estabilidade da gestante aplica-se mesmo em contrato por prazo determinado, inclusive de experiência, independentemente de ciência do empregador quanto à gravidez à época da dispensa."},
+    {"id":"trab-06","tema":"Direito do Trabalho","banca":"Cebraspe","tipo":"certo_errado","enunciado":"Julgue o item, à luz da legislação trabalhista vigente e do entendimento do STF: é lícita a terceirização de qualquer atividade, inclusive a atividade-fim da empresa tomadora dos serviços, não se configurando, apenas em razão dessa contratação, vínculo empregatício entre os trabalhadores terceirizados e a tomadora.","alternativas":["Certo","Errado"],"gabarito":0,"comentario":"CERTO. As Leis 13.429/2017 e 13.467/2017 autorizaram a terceirização irrestrita, inclusive da atividade-fim. O STF (RE 958.252, Tema 725, e ADPF 324) fixou que é lícita a terceirização de todas as etapas do processo produtivo, superando a antiga Súmula 331 do TST nesse ponto."},
+    {"id":"trab-07","tema":"Direito do Trabalho","banca":"Cebraspe","tipo":"certo_errado","enunciado":"Julgue o item: nos termos do art. 7º, XXIX, da Constituição Federal, o direito de ação quanto a créditos resultantes das relações de trabalho tem prazo prescricional de cinco anos, até o limite de dois anos após a extinção do contrato de trabalho, aplicável tanto ao trabalhador urbano quanto ao rural.","alternativas":["Certo","Errado"],"gabarito":0,"comentario":"CERTO. Art. 7º, XXIX, da CF/88 (redação da EC 28/2000), que unificou o prazo para urbanos e rurais: prescrição quinquenal (parcial, durante o contrato) e bienal (total, contada da extinção)."},
+    {"id":"trab-08","tema":"Direito do Trabalho","banca":"Cebraspe","tipo":"certo_errado","enunciado":"Julgue o item: o empregado dispensado por justa causa em outubro de determinado ano faz jus ao pagamento da gratificação natalina (13º salário) proporcional aos meses trabalhados naquele ano.","alternativas":["Certo","Errado"],"gabarito":1,"comentario":"ERRADO. Pela Lei 4.090/62 (art. 3º) e Lei 4.749/65, a dispensa por justa causa exclui o direito ao 13º proporcional do ano. O 13º proporcional é devido na dispensa sem justa causa, pedido de demissão, aposentadoria, término de contrato a prazo etc."},
+    {"id":"proc-01","tema":"Processo do Trabalho","banca":"FCC","tipo":"multipla","enunciado":"Nos termos do art. 114 da Constituição Federal, compete à Justiça do Trabalho processar e julgar diversas ações. Assinale a alternativa que NÃO se insere na competência da Justiça do Trabalho.","alternativas":["A) Ações sobre representação sindical, entre sindicatos, entre sindicatos e trabalhadores, e entre sindicatos e empregadores.","B) Ações de indenização por dano moral ou patrimonial decorrentes da relação de trabalho.","C) Ações relativas às penalidades administrativas impostas aos empregadores pelos órgãos de fiscalização das relações de trabalho.","D) Ações relativas a benefícios previdenciários decorrentes de acidente de trabalho, pleiteadas pelo segurado em face do INSS.","E) A execução, de ofício, das contribuições sociais decorrentes das sentenças que proferir."],"gabarito":3,"comentario":"As ações previdenciárias contra o INSS são da Justiça Federal (ou Estadual onde não há vara federal), não da Justiça do Trabalho — que julga apenas a indenização por acidente movida contra o empregador (SV 22, STF). As demais correspondem ao art. 114 da CF/88."},
+    {"id":"proc-02","tema":"Processo do Trabalho","banca":"FCC","tipo":"multipla","enunciado":"Nos termos da CLT, o prazo para interposição de recurso ordinário contra sentença de primeiro grau proferida pela Vara do Trabalho é de:","alternativas":["A) 15 dias corridos, contados da publicação da decisão.","B) 8 dias, contados em dias úteis, nos termos dos arts. 895 e 775 da CLT.","C) 10 dias corridos.","D) 5 dias, contados em dias corridos.","E) 15 dias úteis."],"gabarito":1,"comentario":"Art. 895, I, da CLT: recurso ordinário em 8 dias. Desde a Lei 13.467/2017, o art. 775 determina contagem em dias úteis."},
+    {"id":"proc-03","tema":"Processo do Trabalho","banca":"FCC","tipo":"multipla","enunciado":"Assinale a alternativa que NÃO corresponde a uma das hipóteses previstas no art. 844, §4º, da CLT, em que a revelia não produz o efeito da confissão quanto à matéria de fato.","alternativas":["A) Havendo pluralidade de reclamados, algum deles contestar a ação.","B) O litígio versar sobre direito indisponível.","C) A petição inicial não estiver acompanhada de instrumento de mandato, na forma exigida em lei.","D) As alegações de fato formuladas pelo reclamante forem inverossímeis ou estiverem em contradição com prova constante dos autos.","E) O reclamado comprovar, até a abertura da audiência, caso fortuito ou força maior que o impediu de comparecer."],"gabarito":4,"comentario":"O art. 844, §4º, I a IV, da CLT prevê as hipóteses A, B, C e D. A demonstração de caso fortuito/força maior para o não comparecimento não figura no §4º (relaciona-se a outra questão — arquivamento/ausência), sendo a alternativa a assinalar."},
+    {"id":"proc-04","tema":"Processo do Trabalho","banca":"FCC","tipo":"multipla","enunciado":"De acordo com o art. 896 da CLT e a jurisprudência sumulada do TST, é correto afirmar sobre o recurso de revista, em dissídio individual, que:","alternativas":["A) Basta o simples inconformismo da parte, independentemente de violação de lei ou divergência jurisprudencial.","B) Considera-se prequestionada a matéria quando a decisão recorrida a houver debatido explicitamente, sendo insuficiente que o tema tenha sido apenas suscitado sem apreciação, nos termos da Súmula 297 do TST.","C) É dispensável a demonstração de transcendência, mesmo após a vigência da Lei 13.467/2017.","D) Comporta, como regra, reexame amplo de fatos e provas, tal qual o recurso ordinário.","E) É cabível diretamente contra sentença de primeiro grau, dispensando o esgotamento da instância ordinária no TRT."],"gabarito":1,"comentario":"Súmula 297 do TST exige prequestionamento explícito. Além disso, o art. 896-A exige transcendência (Lei 13.467/2017); o recurso de revista não admite reexame de fatos e provas (Súmula 126) e cabe apenas contra acórdãos de TRT (art. 896, caput)."},
+    {"id":"proc-05","tema":"Processo do Trabalho","banca":"FCC","tipo":"multipla","enunciado":"Assinale a alternativa correta a respeito da execução no processo do trabalho:","alternativas":["A) A execução será promovida de ofício pelo juiz, ainda que as partes estejam representadas por advogado, nos termos do art. 878 da CLT.","B) Garantida a execução por penhora, o executado terá o prazo de 5 (cinco) dias úteis para apresentar embargos à execução, nos termos do art. 884 da CLT.","C) É incabível a prescrição intercorrente no processo do trabalho, ainda que o exequente deixe de cumprir determinação judicial.","D) Os embargos à execução suspendem automaticamente o curso da execução até seu julgamento definitivo.","E) A citação do executado, na execução, dar-se-á sempre por edital."],"gabarito":1,"comentario":"Art. 884, caput, da CLT: garantida a execução, 5 dias para embargos (dias úteis, art. 775). Em A, o art. 878 (Lei 13.467/2017) restringiu a execução de ofício às hipóteses sem advogado. Em C, o art. 11-A instituiu a prescrição intercorrente (2 anos)."},
+    {"id":"proc-06","tema":"Processo do Trabalho","banca":"Cebraspe","tipo":"certo_errado","enunciado":"É assegurado às partes o jus postulandi na Justiça do Trabalho em qualquer grau de jurisdição, dispensando-se a assistência de advogado inclusive para a interposição de recurso de revista e para o ajuizamento de ação rescisória.","alternativas":["Certo","Errado"],"gabarito":1,"comentario":"ERRADO. Súmula 425 do TST: o jus postulandi (art. 791 CLT) limita-se às Varas e aos TRTs, não alcançando a ação rescisória, a cautelar, o mandado de segurança e os recursos de competência do TST, como o recurso de revista."},
+    {"id":"proc-07","tema":"Processo do Trabalho","banca":"Cebraspe","tipo":"certo_errado","enunciado":"Desde a vigência da Lei nº 13.467/2017, os prazos processuais previstos na CLT, inclusive os prazos para interposição de recursos trabalhistas, são contados em dias úteis, excluindo-se da contagem os dias não úteis.","alternativas":["Certo","Errado"],"gabarito":0,"comentario":"CERTO. Art. 775, caput, da CLT (Lei 13.467/2017): os prazos contam-se em dias úteis, exceto quando fixados em horas."},
+    {"id":"proc-08","tema":"Processo do Trabalho","banca":"Cebraspe","tipo":"certo_errado","enunciado":"Como regra geral, os recursos trabalhistas possuem efeito meramente devolutivo, cabendo à parte vencida, para se eximir da execução provisória, efetuar o depósito da condenação, corrigido monetariamente, salvo as exceções expressamente previstas na CLT.","alternativas":["Certo","Errado"],"gabarito":0,"comentario":"CERTO. Art. 899, caput, da CLT: os recursos terão efeito meramente devolutivo, salvo exceções, cabendo à parte vencida o depósito recursal, sob pena de execução."},
+    {"id":"const-01","tema":"Direito Constitucional","banca":"FCC","tipo":"multipla","enunciado":"Sobre os remédios constitucionais previstos no art. 5º da Constituição Federal de 1988, é correto afirmar:","alternativas":["A) O mandado de injunção será concedido sempre que a falta de norma regulamentadora torne inviável o exercício de direitos e liberdades constitucionais e das prerrogativas inerentes à nacionalidade, à soberania e à cidadania.","B) O habeas data destina-se exclusivamente à retificação de dados, não cabendo para o simples conhecimento de informações.","C) Qualquer pessoa, nacional ou estrangeira, é parte legítima para propor ação popular.","D) O habeas corpus somente pode ser impetrado pelo próprio paciente.","E) A ação popular está sujeita a custas e ao ônus da sucumbência, ainda que procedente."],"gabarito":0,"comentario":"A reproduz o art. 5º, LXXI. Em B, o habeas data também serve ao conhecimento de informações (LXXII, 'a'). Em C, a ação popular cabe a 'qualquer cidadão' (LXXIII). Em D, o HC pode ser impetrado por qualquer pessoa (LXVIII). Em E, o autor popular é isento de custas salvo má-fé (LXXIII)."},
+    {"id":"const-02","tema":"Direito Constitucional","banca":"FCC","tipo":"multipla","enunciado":"Nos termos do art. 7º da Constituição Federal de 1988, é direito dos trabalhadores urbanos e rurais:","alternativas":["A) gozo de férias anuais remuneradas com, pelo menos, um terço a mais do que o salário normal.","B) aviso prévio proporcional ao tempo de serviço, sendo no mínimo de quinze dias.","C) licença-gestante, sem prejuízo do emprego e do salário, com duração de noventa dias.","D) licença-paternidade, com duração de trinta dias, nos termos fixados em lei.","E) décimo terceiro salário com base na remuneração integral, exceto no caso de aposentadoria por invalidez."],"gabarito":0,"comentario":"A reproduz o art. 7º, XVII. Em B, o aviso prévio mínimo é de 30 dias (XXI). Em C, a licença-gestante é de 120 dias (XVIII). Em D, a CF não fixa 30 dias (XIX; enquanto sem lei, 5 dias pelo ADCT). Em E, o 13º tem base na remuneração integral, sem essa exceção (VIII)."},
+    {"id":"const-03","tema":"Direito Constitucional","banca":"FCC","tipo":"multipla","enunciado":"Em relação à repartição constitucional de competências entre os entes federativos, assinale a alternativa correta.","alternativas":["A) Compete privativamente à União legislar sobre direito civil, comercial, penal, processual, eleitoral, agrário, marítimo, aeronáutico, espacial e do trabalho.","B) Compete exclusivamente aos Estados legislar sobre direito tributário, financeiro, penitenciário, econômico e urbanístico.","C) É competência comum dos entes legislar sobre proteção do patrimônio histórico, cultural e turístico.","D) Os Municípios detêm competência concorrente com a União e os Estados para legislar sobre normas gerais de licitação.","E) Compete privativamente aos Estados explorar os serviços de telecomunicações."],"gabarito":0,"comentario":"A reproduz o art. 22, I (competência privativa da União). Em B, essas matérias são concorrentes (art. 24, I). Em C, 'legislar sobre proteção' ao patrimônio é concorrente (art. 24, VII). Em D, Municípios não integram o art. 24 (só suplementam, art. 30, II). Em E, telecomunicações é da União (art. 21, XI)."},
+    {"id":"const-04","tema":"Direito Constitucional","banca":"FCC","tipo":"multipla","enunciado":"Sobre as garantias constitucionais da magistratura previstas no art. 95 da Constituição Federal, é correto afirmar que os juízes gozam de:","alternativas":["A) vitaliciedade, que, no primeiro grau, só será adquirida após dois anos de exercício, dependendo a perda do cargo, nesse período, de deliberação do tribunal, e, nos demais casos, de sentença judicial transitada em julgado.","B) inamovibilidade, salvo por interesse público, mediante decisão do Poder Executivo.","C) irredutibilidade de subsídio, sem qualquer exceção.","D) estabilidade após três anos de efetivo exercício, mediante avaliação de desempenho.","E) inamovibilidade absoluta, não podendo o juiz ser removido nem mesmo a seu pedido."],"gabarito":0,"comentario":"A reproduz o art. 95, I. Em B, a remoção por interesse público cabe ao tribunal/CNJ por maioria absoluta (art. 93, VIII), não ao Executivo. Em C, a irredutibilidade é ressalvada (arts. 37, X e XI, 150, II etc.). Em D, confunde com a estabilidade do art. 41. Em E, a remoção a pedido é possível."},
+    {"id":"const-05","tema":"Direito Constitucional","banca":"FCC","tipo":"multipla","enunciado":"Consoante o art. 103 da Constituição Federal, podem propor a ação direta de inconstitucionalidade e a ação declaratória de constitucionalidade:","alternativas":["A) o Procurador-Geral da República, o Conselho Federal da OAB e partido político com representação no Congresso Nacional, entre outros legitimados.","B) qualquer cidadão no gozo dos direitos políticos, mediante representação de mil eleitores.","C) partido político, ainda que sem representação no Congresso Nacional, desde que comprove pertinência temática.","D) confederação sindical ou entidade de classe de âmbito estadual, com um ano de constituição.","E) o Presidente da OAB de Seção Estadual e a Mesa de Câmara Municipal."],"gabarito":0,"comentario":"A está de acordo com o art. 103, VI, VII e VIII. Em B, o cidadão não é legitimado para ADI/ADC. Em C, o partido precisa de representação no Congresso (VIII). Em D, a entidade de classe deve ser de âmbito nacional (IX). Em E, OAB estadual e Câmara Municipal não constam do rol."},
+    {"id":"const-06","tema":"Direito Constitucional","banca":"Cebraspe","tipo":"certo_errado","enunciado":"De acordo com o caput do art. 37 da Constituição Federal, a administração pública direta e indireta de qualquer dos Poderes da União, dos Estados, do Distrito Federal e dos Municípios obedecerá aos princípios de legalidade, impessoalidade, moralidade, publicidade e eficiência.","alternativas":["Certo","Errado"],"gabarito":0,"comentario":"CERTO. Reproduz o caput do art. 37 da CF/88 — os princípios expressos da Administração (mnemônico LIMPE)."},
+    {"id":"const-07","tema":"Direito Constitucional","banca":"Cebraspe","tipo":"certo_errado","enunciado":"O direito de reunião pode ser exercido em locais abertos ao público, pacificamente e sem armas, dependendo de prévia autorização da autoridade competente, ainda que não haja outra reunião previamente convocada para o mesmo local e horário.","alternativas":["Certo","Errado"],"gabarito":1,"comentario":"ERRADO. Art. 5º, XVI: a reunião independe de autorização, exigindo-se apenas prévio aviso à autoridade competente, desde que não frustre outra reunião anteriormente convocada para o mesmo local."},
+    {"id":"const-08","tema":"Direito Constitucional","banca":"Cebraspe","tipo":"certo_errado","enunciado":"Segundo entendimento sumulado pelo STF, viola a cláusula de reserva de plenário a decisão de órgão fracionário de tribunal que, embora não declare expressamente a inconstitucionalidade de lei ou ato normativo, afasta sua incidência, no todo ou em parte.","alternativas":["Certo","Errado"],"gabarito":0,"comentario":"CERTO. Reproduz a Súmula Vinculante nº 10 do STF, que interpreta o art. 97 da CF/88 (reserva de plenário), aplicável inclusive ao afastamento implícito da norma."},
+    {"id":"adm-01","tema":"Direito Administrativo","banca":"FCC","tipo":"multipla","enunciado":"Segundo o princípio da impessoalidade, que rege a Administração Pública nos termos do art. 37, caput, da Constituição Federal, é correto afirmar que:","alternativas":["A) autoriza que atos de publicidade oficial contenham nomes, símbolos ou imagens que caracterizem promoção pessoal de autoridades.","B) veda que a publicidade dos órgãos públicos tenha caráter educativo, admitindo-se apenas propaganda comercial.","C) impõe que a publicidade dos atos, programas, obras e campanhas tenha caráter educativo, informativo ou de orientação social, dela não podendo constar nomes, símbolos ou imagens que caracterizem promoção pessoal.","D) autoriza tratamento diferenciado a particulares em razão de convicções políticas, desde que motivado.","E) permite que o agente pratique atos visando a interesses de terceiros, desde que não configure improbidade."],"gabarito":2,"comentario":"C reproduz o art. 37, §1º, da CF/88 — decorrência do princípio da impessoalidade."},
+    {"id":"adm-02","tema":"Direito Administrativo","banca":"FCC","tipo":"multipla","enunciado":"Os atos administrativos possuem atributos próprios. A autoexecutoriedade consiste em:","alternativas":["A) presunção relativa de legalidade e veracidade dos atos, até prova em contrário.","B) possibilidade de a Administração executar diretamente suas decisões, inclusive com meios coercitivos, independentemente de prévia autorização judicial, nos casos previstos em lei ou de urgência.","C) faculdade de impor unilateralmente obrigações a terceiros, independentemente de concordância.","D) obrigatoriedade de correspondência entre o ato e figura definida previamente em lei.","E) possibilidade de revogação do ato por conveniência e oportunidade."],"gabarito":1,"comentario":"A autoexecutoriedade permite executar diretamente as decisões, sem prévia manifestação do Judiciário, nos casos previstos em lei ou de urgência. A é a presunção de legitimidade; C é a imperatividade; D é a tipicidade; E é a revogabilidade."},
+    {"id":"adm-03","tema":"Direito Administrativo","banca":"FCC","tipo":"multipla","enunciado":"São atributos do poder de polícia administrativa, conceituado no art. 78 do Código Tributário Nacional:","alternativas":["A) autotutela, hierarquia e coercibilidade.","B) discricionariedade, autoexecutoriedade e coercibilidade.","C) vinculação, delegabilidade plena e imperatividade.","D) presunção de legitimidade, retroatividade e taxatividade.","E) especialidade, autotutela e subsidiariedade."],"gabarito":1,"comentario":"A doutrina aponta como atributos do poder de polícia a discricionariedade (em regra), a autoexecutoriedade e a coercibilidade. O STF (RE 633.782, Tema 532) admite delegação a PJ de direito privado da Administração indireta apenas do consentimento e da fiscalização — o que afasta a 'delegabilidade plena'."},
+    {"id":"adm-04","tema":"Direito Administrativo","banca":"FCC","tipo":"multipla","enunciado":"De acordo com o art. 28 da Lei nº 14.133/2021 (Lei de Licitações e Contratos), são modalidades de licitação:","alternativas":["A) concorrência, tomada de preços, convite, concurso e leilão.","B) pregão, concorrência, concurso, leilão e diálogo competitivo.","C) convite, pregão, concorrência e Regime Diferenciado de Contratações (RDC).","D) tomada de preços, pregão, concurso, leilão e diálogo competitivo.","E) concorrência, pregão, convite, concurso e diálogo competitivo."],"gabarito":1,"comentario":"Art. 28 da Lei 14.133/2021: pregão, concorrência, concurso, leilão e diálogo competitivo. Tomada de preços e convite foram extintos; dispensa e inexigibilidade são contratação direta (arts. 74 e 75), não modalidades."},
+    {"id":"adm-05","tema":"Direito Administrativo","banca":"FCC","tipo":"multipla","enunciado":"Nos termos da Lei nº 8.112/90, será aplicada a penalidade de demissão ao servidor que incorrer em:","alternativas":["A) inassiduidade habitual, caracterizada pela falta ao serviço, sem causa justificada, por sessenta dias, interpoladamente, durante o período de doze meses.","B) ausência do serviço por mais de trinta dias consecutivos, ainda que não intencional.","C) acumulação ilegal de cargos, com prazo de trinta dias para opção contados da posse.","D) valimento do cargo para proveito pessoal, conduta sujeita apenas a advertência.","E) recusa de fé a documentos públicos, punível exclusivamente com suspensão."],"gabarito":0,"comentario":"A reproduz o art. 139 da Lei 8.112/90 (inassiduidade habitual — demissão, art. 132, III). B: abandono de cargo exige ausência intencional (art. 138). C: prazo de opção é 10 dias da notificação (art. 133, §1º). D: valimento enseja demissão (art. 132, XIII). E: recusa de fé é punida, em regra, com advertência (art. 129)."},
+    {"id":"adm-06","tema":"Direito Administrativo","banca":"Cebraspe","tipo":"certo_errado","enunciado":"Em razão da teoria do risco administrativo (art. 37, §6º, da CF), a responsabilidade civil do Estado por danos causados a terceiros por seus agentes é objetiva, admitindo-se a exclusão ou atenuação quando comprovada a ocorrência de caso fortuito, força maior, ou culpa exclusiva ou concorrente da vítima.","alternativas":["Certo","Errado"],"gabarito":0,"comentario":"CERTO. O art. 37, §6º, consagra a responsabilidade objetiva sob a teoria do risco administrativo, que dispensa prova de culpa do agente, mas não é absoluta: admite exclusão (caso fortuito, força maior, culpa exclusiva da vítima) ou atenuação (culpa concorrente)."},
+    {"id":"adm-07","tema":"Direito Administrativo","banca":"Cebraspe","tipo":"certo_errado","enunciado":"Considerando as alterações da Lei nº 14.230/2021 na Lei de Improbidade Administrativa (Lei nº 8.429/92), a caracterização de qualquer ato de improbidade, inclusive os que causam prejuízo ao erário, exige a comprovação de dolo do agente, não mais sendo admitida a modalidade culposa.","alternativas":["Certo","Errado"],"gabarito":0,"comentario":"CERTO. A Lei 14.230/2021 alterou o art. 10 e o art. 1º, §§1º a 3º, da Lei 8.429/92, exigindo dolo para todas as modalidades de improbidade, afastando a responsabilização por mera culpa (STF, Tema 1199)."},
+    {"id":"adm-08","tema":"Direito Administrativo","banca":"Cebraspe","tipo":"certo_errado","enunciado":"O controle exercido pelos Tribunais de Contas é de natureza administrativa, e não jurisdicional, de modo que suas decisões de que resulte imputação de débito ou multa possuem eficácia de título executivo, cabendo, se não recolhidos os valores, sua execução perante o Poder Judiciário.","alternativas":["Certo","Errado"],"gabarito":0,"comentario":"CERTO. Os Tribunais de Contas exercem controle externo técnico-administrativo (não jurisdicional). Pelo art. 71, §3º, da CF/88, as decisões de imputação de débito ou multa têm eficácia de título executivo, executável judicialmente em caso de não pagamento."}
+  ];
+
+  (function () {
+    const listEl = document.getElementById('quiz-list');
+    const filtersEl = document.getElementById('quiz-filters');
+    const pctEl = document.getElementById('score-pct');
+    const fracEl = document.getElementById('score-frac');
+    const barEl = document.getElementById('score-bar');
+    if (!listEl) return;
+
+    const answered = {}; // id -> {correct: bool}
+    let filter = 'Todos';
+
+    const temas = ['Todos', ...Array.from(new Set(QUESTIONS.map(q => q.tema)))];
+
+    function updateScore() {
+      const ids = Object.keys(answered);
+      const total = ids.length;
+      const right = ids.filter(id => answered[id].correct).length;
+      const pct = total ? Math.round((right / total) * 100) : 0;
+      pctEl.textContent = pct + '%';
+      fracEl.textContent = right + ' / ' + total;
+      barEl.style.width = pct + '%';
+      barEl.style.background = pct >= 75 ? 'var(--good)' : pct >= 50 ? 'var(--warn)' : 'var(--crit)';
+    }
+
+    function renderFilters() {
+      filtersEl.innerHTML = '';
+      temas.forEach(t => {
+        const b = document.createElement('button');
+        b.className = 'qfilter' + (t === filter ? ' active' : '');
+        b.type = 'button';
+        const count = t === 'Todos' ? QUESTIONS.length : QUESTIONS.filter(q => q.tema === t).length;
+        b.textContent = t + ' (' + count + ')';
+        b.addEventListener('click', () => { filter = t; renderFilters(); renderList(); });
+        filtersEl.appendChild(b);
+      });
+    }
+
+    function renderList() {
+      listEl.innerHTML = '';
+      const qs = filter === 'Todos' ? QUESTIONS : QUESTIONS.filter(q => q.tema === filter);
+      if (!qs.length) {
+        listEl.innerHTML = '<div class="q"><p class="q-text">Questões deste tema chegam em breve.</p></div>';
+        return;
+      }
+      qs.forEach((q, i) => listEl.appendChild(renderQ(q, i)));
+    }
+
+    function renderQ(q, idx) {
+      const card = document.createElement('div');
+      card.className = 'q';
+
+      const meta = document.createElement('div');
+      meta.className = 'q-meta';
+      meta.innerHTML = '<span class="q-banca">' + q.banca + '</span><span class="q-tema">' + q.tema + '</span><span class="q-num">Q' + (idx + 1) + '</span>';
+      card.appendChild(meta);
+
+      const text = document.createElement('p');
+      text.className = 'q-text';
+      text.textContent = q.enunciado;
+      card.appendChild(text);
+
+      const opts = document.createElement('div');
+      opts.className = 'opts';
+      const buttons = [];
+      q.alternativas.forEach((alt, ai) => {
+        const btn = document.createElement('button');
+        btn.className = 'opt';
+        btn.type = 'button';
+        btn.textContent = alt;
+        btn.addEventListener('click', () => choose(q, ai, buttons, explain));
+        opts.appendChild(btn);
+        buttons.push(btn);
+      });
+      card.appendChild(opts);
+
+      const explain = document.createElement('div');
+      explain.className = 'explain';
+      card.appendChild(explain);
+
+      // restore prior answer
+      if (answered[q.id]) lock(q, answered[q.id].choice, buttons, explain);
+      return card;
+    }
+
+    function choose(q, ai, buttons, explain) {
+      if (answered[q.id]) return;
+      const correct = ai === q.gabarito;
+      answered[q.id] = { correct, choice: ai };
+      lock(q, ai, buttons, explain);
+      updateScore();
+    }
+
+    function lock(q, ai, buttons, explain) {
+      buttons.forEach((b, bi) => {
+        b.disabled = true;
+        if (bi === q.gabarito) b.classList.add('correct');
+        else if (bi === ai) b.classList.add('wrong');
+        else b.classList.add('dim');
+      });
+      const ok = ai === q.gabarito;
+      explain.classList.add('show');
+      explain.innerHTML = '<span class="verdict ' + (ok ? 'ok' : 'no') + '">' +
+        (ok ? '✓ Você acertou.' : '✗ Resposta correta: ' + q.alternativas[q.gabarito]) +
+        '</span><br>' + q.comentario;
+    }
+
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      for (const k in answered) delete answered[k];
+      updateScore(); renderList();
+    });
+
+    renderFilters();
+    renderList();
+    updateScore();
+  })();
+</script>
